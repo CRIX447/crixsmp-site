@@ -203,6 +203,13 @@ are claimed.
     *Repeating hitches* names it.
   - Tested on Mono with real Harmony: a fake mod's postfix is wrapped, its result and run count are unchanged, and the
     wrappers are removed. Not yet run in the game.
+- The user asked for 120 FPS and a smooth camera without setting anything up:
+  - `[Performance] SpectatorCameraMaxFps` now defaults to **60**, and is switched on once in configs that still hold
+    the old 0. The shoulder/spectator camera renders on every 2nd frame at 120 Hz into a window-sized texture of
+    CRIX's, so its frames are evenly spaced for the window and recording and its CPU work is halved. Still
+    experimental (not yet run in the game); 0 turns it off.
+  - OBSStreaming caps the eye resolution at **8 MP**, like DiscordCall (preset revision 5: 10 becomes 8, and an old 0
+    goes to 10 and then 8; user values are kept).
 - Field result from build d6dce613: the switch is real. 35 s after start the active URP asset changes from 'URP
   Standard Pipeline' to Sakuraa's 'GTGfx_URPAsset', and the eye textures go from 0.51 back to 0.95. The session then
   ran at 66-70 FPS at 120 Hz in forest with 1-4 players. At the user's request `[Compatibility] FollowPipelineAssetSwap`

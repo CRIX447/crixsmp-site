@@ -32,8 +32,8 @@ namespace CRIXOptimizer.Configuration
         private readonly Dictionary<string, List<Binding>> sections = new Dictionary<string, List<Binding>>(StringComparer.Ordinal);
 
         /// <summary>Revision of the built-in preset values. 1 = CRIX 1.0.0, 2 = 1.1.0 previews, 3 = CRIX 1.1.0,
-        /// 4 = OBSStreaming caps the eye resolution.</summary>
-        public const int CurrentPresetRevision = 4;
+        /// 4 = OBSStreaming caps the eye resolution, 5 = at 8 MP like DiscordCall.</summary>
+        public const int CurrentPresetRevision = 5;
 
         /// <summary>
         /// Default changes between revision 2 (1.1.0 preview builds) and 3. Only entries that still hold the old value
@@ -50,6 +50,12 @@ namespace CRIXOptimizer.Configuration
         private static readonly (string Section, string Field, object From, object To)[] Revision4Changes =
         {
             ("OBSStreaming", nameof(OptimizationSettings.MaxEyeMegapixels), 0f, 10f),
+        };
+
+        /// <summary>Default changes between revision 4 and 5 (applied after revision 4's, so 0 becomes 10, then 8).</summary>
+        private static readonly (string Section, string Field, object From, object To)[] Revision5Changes =
+        {
+            ("OBSStreaming", nameof(OptimizationSettings.MaxEyeMegapixels), 10f, 8f),
         };
 
         public ConfigFile ProfilesFile { get; }
@@ -129,6 +135,8 @@ namespace CRIXOptimizer.Configuration
                         changes.AddRange(Revision3Changes);
                     if (from < 4)
                         changes.AddRange(Revision4Changes);
+                    if (from < 5)
+                        changes.AddRange(Revision5Changes);
                     foreach (var change in changes)
                     {
                         if (change.Section != section.Key)

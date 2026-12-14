@@ -330,9 +330,9 @@ namespace CRIXOptimizer.Tests
                 p1.Save();
                 m1.Save();
                 var store = new ProfileStore(new ConfigFile(profilesPath, true), new ConfigFile(mainPath, true));
-                float expected = stored == 0f ? 10f : stored;
-                Assert.Equal(expected, store.Resolve("OBSStreaming").MaxEyeMegapixels, stored == 0f ? "the old default is upgraded" : "a user edit is kept");
-                Assert.Equal(stored == 0f ? 1 : 0, store.MigratedEntries);
+                float expected = stored == 0f ? 8f : stored;
+                Assert.Equal(expected, store.Resolve("OBSStreaming").MaxEyeMegapixels, stored == 0f ? "the old default is upgraded (0 -> 10 -> 8)" : "a user edit is kept");
+                Assert.Equal(stored == 0f ? 2 : 0, store.MigratedEntries);
             }
         }
 
@@ -348,6 +348,22 @@ namespace CRIXOptimizer.Tests
             cfg.FollowPipelineAssetSwap.Value = false; // the user turns it off again
             cfg.File.Save();
             Assert.False(new PluginConfig(new ConfigFile(path, true)).FollowPipelineAssetSwap.Value, "and that choice is kept");
+        }
+
+        [Test]
+        public void SpectatorCameraIsSwitchedTo60OnceThenLeftToTheUser()
+        {
+            string path = Path.Combine(TempDir(), "main.cfg");
+            var old = new ConfigFile(path, true);
+            old.Bind("Performance", "SpectatorCameraMaxFps", 0f); // the old default, written by earlier builds
+            old.Save();
+            var cfg = new PluginConfig(new ConfigFile(path, true));
+            Assert.Equal(60f, cfg.SpectatorCameraMaxFps.Value, "switched on");
+            cfg.SpectatorCameraMaxFps.Value = 0f;
+            cfg.File.Save();
+            Assert.Equal(0f, new PluginConfig(new ConfigFile(path, true)).SpectatorCameraMaxFps.Value, "the user's 0 afterwards is kept");
+            string fresh = Path.Combine(TempDir(), "fresh.cfg");
+            Assert.Equal(60f, new PluginConfig(new ConfigFile(fresh, true)).SpectatorCameraMaxFps.Value, "new installs get 60");
         }
 
         [Test]

@@ -310,13 +310,23 @@ namespace CRIXOptimizer.Configuration
             ExtraCameraExclude = file.Bind("Performance", "ExtraCameraExclude", "mirror,lck,photo,reflection,portal",
                 "Comma-separated name fragments of render-texture cameras ExtraCameraMaxFps never limits (case-insensitive). Add a camera's name here if it must update every frame, " +
                 "e.g. one whose image you stream.");
-            SpectatorCameraMaxFps = file.Bind("Performance", "SpectatorCameraMaxFps", 0f,
+            SpectatorCameraMaxFps = file.Bind("Performance", "SpectatorCameraMaxFps", 60f,
                 new ConfigDescription("The desktop spectator view (the game's third-person 'Shoulder Camera', which Sakuraa Client uses as its spectator camera) renders the scene at most this many " +
                                       "times per second (about 5 % more at most, from rounding to whole headset frames); the headset keeps its full rate, and the game window is drawn every frame with the camera's " +
                                       "latest image, so it does not flicker. At 60 on a 120 Hz headset it renders on every 2nd frame: about half of that camera's CPU work. The VR render scale may not apply to it " +
                                       "any more (it can render at the full window size: sharper, more GPU work per render). A 60 fps recording samples the window on its own clock, so a frame may repeat now and then. " +
-                                      "0 = off (default). It points that camera at a texture of CRIX's, so it is only active when you set it. Experimental: not tested in Gorilla Tag yet.",
+                                      "60 = default (the user asked for a smooth camera and 120 FPS without setting things up); 0 = off. It points that camera at a texture of CRIX's. " +
+                                      "Experimental: not tested in Gorilla Tag yet; set 0 if the desktop view misbehaves.",
                     new AcceptableValueRange<float>(0f, 144f)));
+            // Builds before 2026-12-14 wrote 0 (the old default); switch it on once for them.
+            ConfigEntry<bool> spectatorUpgraded = file.Bind("Meta", "SpectatorCamera60Default", false,
+                new ConfigDescription("Managed by CRIX: the one-time switch of SpectatorCameraMaxFps to its new default was done. Do not edit."));
+            if (!spectatorUpgraded.Value)
+            {
+                if (SpectatorCameraMaxFps.Value == 0f)
+                    SpectatorCameraMaxFps.Value = 60f;
+                spectatorUpgraded.Value = true;
+            }
             SpectatorCameraCadence = file.Bind("Performance", "SpectatorCameraCadence", SpectatorCadence.EvenFrames,
                 "EvenFrames: renders every Nth headset frame (120 Hz -> 60/s, 90 Hz -> 45/s, 144 Hz -> 48/s): evenly spaced, never two heavy frames in a row. " +
                 "ExactRate: keeps the exact rate, but the spacing is uneven when the refresh rate is not a multiple of it (90 Hz and 60/s: 1, 2, 1, 2 frames).");
