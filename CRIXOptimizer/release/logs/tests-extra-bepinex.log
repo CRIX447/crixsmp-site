@@ -1,0 +1,312 @@
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.97
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.05
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.77
+# runtime: Mono 6.8.0.105 (Debian 6.8.0.105+dfsg-3.6ubuntu2 Sun Mar 31 02:55:28 UTC 2024)
+# BepInEx assembly: 0.0.0.0, Harmony assembly: 2.9.0.0
+ok 1 - AdaptiveControllerTests.StaysAtBaselineWhenOnTarget (1 ms)
+ok 2 - AdaptiveControllerTests.StepsDownOnlyAfterSustainedDrop (0 ms)
+ok 3 - AdaptiveControllerTests.ShortDipDoesNothing (0 ms)
+ok 4 - AdaptiveControllerTests.CooldownAndSettleLimitChangeRate (0 ms)
+ok 5 - AdaptiveControllerTests.RespectsMinimumLevel (0 ms)
+ok 6 - AdaptiveControllerTests.ProbesUpAfterLongStablePeriodWithoutGpuTiming (0 ms)
+ok 7 - AdaptiveControllerTests.FailedProbesBackOffExponentially (0 ms)
+ok 8 - AdaptiveControllerTests.GpuHeadroomAllowsUpWithoutProbingDelay (0 ms)
+ok 9 - AdaptiveControllerTests.NoUpgradeWhenGpuIsNearlyFull (0 ms)
+ok 10 - AdaptiveControllerTests.GpuHeadroomTargetStepsDownBeforeFramesDrop (0 ms)
+ok 11 - AdaptiveControllerTests.DetectsCpuBound (0 ms)
+ok 12 - AdaptiveControllerTests.ManualAndFreeze (0 ms)
+ok 13 - AdaptiveControllerTests.TighterBoundsAreEnforcedImmediately (0 ms)
+ok 14 - AdaptiveControllerTests.SensitivityChangesTolerance (0 ms)
+ok 15 - BenchmarkMathTests.ComputesBothOnePercentLowDefinitions (1 ms)
+ok 16 - BenchmarkMathTests.IgnoresInvalidSamplesAndEmpty (1 ms)
+ok 17 - CaptureStateTests.AutoUsesExactObsStateWhenConnected (0 ms)
+ok 18 - CaptureStateTests.AutoFallsBackToRunningAppWithoutWebSocket (0 ms)
+ok 19 - CaptureStateTests.RecordingOrLiveTriggerIsStrict (0 ms)
+ok 20 - CaptureStateTests.StaleHooksIgnoredOnceTheirAppHasExited (0 ms)
+ok 21 - CaptureStateTests.EscalatesImmediatelyAndHoldsBeforeDroppingBack (0 ms)
+ok 22 - CaptureStateTests.SignalReturningDuringHoldKeepsState (0 ms)
+ok 23 - CompanionAppTests.ClassifiesKnownProcesses (2 ms)
+ok 24 - CompanionAppTests.SuggestsProfilesByPriority (0 ms)
+ok 25 - CompanionAppTests.ClassifiesHookModules (0 ms)
+ok 26 - ConfigFileTests.ProfilesFileContainsEveryPresetAndResolves (47 ms)
+ok 27 - ConfigFileTests.EditedValuesSurviveReloadAndResetRestoresDefaults (22 ms)
+ok 28 - ConfigFileTests.FrozenV1PresetsMatchTheShipped100ProfilesFile (891 ms)
+ok 29 - ConfigFileTests.UpgradeFrom100KeepsUserEditsAndAppliesNewDefaults (43 ms)
+ok 30 - ConfigFileTests.UpgradeFromPreviewRevision2AppliesOnlyTheLaterDefaultChanges (40 ms)
+ok 31 - ConfigFileTests.UpgradeFromRevision3CapsTheObsStreamingEyeResolutionUnlessEdited (67 ms)
+ok 32 - ConfigFileTests.FollowPipelineAssetSwapIsSwitchedOnOnceThenLeftToTheUser (181 ms)
+ok 33 - ConfigFileTests.SpectatorCameraIsSwitchedTo60OnceThenLeftToTheUser (193 ms)
+ok 34 - ConfigFileTests.ResetToDefaultsDoesNotRearmTheUpgrade (13 ms)
+ok 35 - ConfigFileTests.FreshInstallNeedsNoMigration (11 ms)
+ok 36 - ConfigFileTests.OutOfRangeValuesAreClampedByBepInEx (18 ms)
+ok 37 - ConfigFileTests.MainConfigBindsAllEntriesWithDefaults (60 ms)
+ok 38 - ConfigFileTests.SettingChangedFiresForLiveUpdates (73 ms)
+ok 39 - CpuLeverTests.LadderReducesCosmeticsAndUpdateRatesFirst (0 ms)
+ok 40 - CpuLeverTests.ApplyCpuLeversScalesProfileWithoutTouchingIt (0 ms)
+cant resolve internal call to "UnityEngine.Camera::get_targetTexture" (tested without signature also)
+
+Your mono runtime and class libraries are out of sync.
+The out of sync library is: /home/user/crixsmp-site/CRIXOptimizer/Tests/.run/UnityEngine.CoreModule.dll
+
+When you update one from git you need to update, compile and install
+the other too.
+Do not report this as a bug unless you're sure you have updated correctly:
+you probably have a broken mono install.
+If you see other errors or faults after this message they are probably related
+and you need to fix your mono install first.
+cant resolve internal call to "UnityEngine.Behaviour::get_enabled" (tested without signature also)
+
+Your mono runtime and class libraries are out of sync.
+The out of sync library is: /home/user/crixsmp-site/CRIXOptimizer/Tests/.run/UnityEngine.CoreModule.dll
+
+When you update one from git you need to update, compile and install
+the other too.
+Do not report this as a bug unless you're sure you have updated correctly:
+you probably have a broken mono install.
+If you see other errors or faults after this message they are probably related
+and you need to fix your mono install first.
+cant resolve internal call to "UnityEngine.Component::get_transform" (tested without signature also)
+
+Your mono runtime and class libraries are out of sync.
+The out of sync library is: /home/user/crixsmp-site/CRIXOptimizer/Tests/.run/UnityEngine.CoreModule.dll
+
+When you update one from git you need to update, compile and install
+the other too.
+Do not report this as a bug unless you're sure you have updated correctly:
+you probably have a broken mono install.
+If you see other errors or faults after this message they are probably related
+and you need to fix your mono install first.
+cant resolve internal call to "UnityEngine.GameObject::get_transform" (tested without signature also)
+
+Your mono runtime and class libraries are out of sync.
+The out of sync library is: /home/user/crixsmp-site/CRIXOptimizer/Tests/.run/UnityEngine.CoreModule.dll
+
+When you update one from git you need to update, compile and install
+the other too.
+Do not report this as a bug unless you're sure you have updated correctly:
+you probably have a broken mono install.
+If you see other errors or faults after this message they are probably related
+and you need to fix your mono install first.
+cant resolve internal call to "UnityEngine.Transform::IsChildOf" (tested without signature also)
+
+Your mono runtime and class libraries are out of sync.
+The out of sync library is: /home/user/crixsmp-site/CRIXOptimizer/Tests/.run/UnityEngine.CoreModule.dll
+
+When you update one from git you need to update, compile and install
+the other too.
+Do not report this as a bug unless you're sure you have updated correctly:
+you probably have a broken mono install.
+If you see other errors or faults after this message they are probably related
+and you need to fix your mono install first.
+cant resolve internal call to "UnityEngine.Component::get_gameObject" (tested without signature also)
+
+Your mono runtime and class libraries are out of sync.
+The out of sync library is: /home/user/crixsmp-site/CRIXOptimizer/Tests/.run/UnityEngine.CoreModule.dll
+
+When you update one from git you need to update, compile and install
+the other too.
+Do not report this as a bug unless you're sure you have updated correctly:
+you probably have a broken mono install.
+If you see other errors or faults after this message they are probably related
+and you need to fix your mono install first.
+cant resolve internal call to "UnityEngine.GameObject::Find" (tested without signature also)
+
+Your mono runtime and class libraries are out of sync.
+The out of sync library is: /home/user/crixsmp-site/CRIXOptimizer/Tests/.run/UnityEngine.CoreModule.dll
+
+When you update one from git you need to update, compile and install
+the other too.
+Do not report this as a bug unless you're sure you have updated correctly:
+you probably have a broken mono install.
+If you see other errors or faults after this message they are probably related
+and you need to fix your mono install first.
+cant resolve internal call to "UnityEngine.GameObject::Find" (tested without signature also)
+ok 41 - DesktopCameraTests.FindsTheGameMemberAndWaitsSafelyWhileTheGameIsNotReady (30 ms)
+ok 42 - DesktopCameraTests.ReportsUnavailableWhenTheGameMemberIsMissing (0 ms)
+ok 43 - EyeResolutionTests.MeasuresMegapixelsAtScaleOne (0 ms)
+ok 44 - EyeResolutionTests.CapsRenderScaleToTheMegapixelLimit (0 ms)
+ok 45 - FrameBreakdownTests.TheAverageFrameSaysWhetherTheGpuOrTheScriptsLimitIt (2 ms)
+ok 46 - FramePhaseTimerTests.SplitsAFrameAndNamesTheLongestPart (1 ms)
+ok 47 - FrameStatisticsTests.AverageFpsIsFramesOverTime (0 ms)
+ok 48 - FrameStatisticsTests.WindowEvictsOldFramesByDuration (0 ms)
+ok 49 - FrameStatisticsTests.PercentilesAndOnePercentLow (0 ms)
+ok 50 - FrameStatisticsTests.InvalidSamplesAreIgnored (0 ms)
+ok 51 - FrameStatisticsTests.CapacityBoundsMemoryAndStaysConsistent (3 ms)
+ok 52 - MiniJsonTests.ParsesNestedDocuments (2 ms)
+ok 53 - MiniJsonTests.HandlesEscapesAndRoundTrips (1 ms)
+ok 54 - MiniJsonTests.RejectsMalformedInput (0 ms)
+ok 55 - ModCodeTimingTests.StatsNameTheSlowMethodOfAFrameAndATimer (4 ms)
+
+Your mono runtime and class libraries are out of sync.
+The out of sync library is: /home/user/crixsmp-site/CRIXOptimizer/Tests/.run/UnityEngine.CoreModule.dll
+
+When you update one from git you need to update, compile and install
+the other too.
+Do not report this as a bug unless you're sure you have updated correctly:
+you probably have a broken mono install.
+If you see other errors or faults after this message they are probably related
+and you need to fix your mono install first.
+cant resolve internal call to "UnityEngine.Time::get_frameCount" (tested without signature also)
+ok 56 - ModCodeTimingTests.WrapsOtherModsPatchesWithoutChangingThemAndRemovesTheWrappers (226 ms)
+ok 57 - ModCodeTimingTests.NotesSayWhetherModCodeWasTimedAndNameTheCulprit (10 ms)
+ok 58 - OptimizerModsSupportTests.GorillaOptimizerTogglesAreSortedByWhatTheyDoUnderUrp (1 ms)
+ok 59 - OptimizerModsSupportTests.BuiltInPipelineAndEmptyAndFailingReader (0 ms)
+ok 60 - OptimizerModsSupportTests.IHateAliensAndPotassiumNotes (0 ms)
+ok 61 - PerformanceNotesTests.SummariesPerZoneLobbyAndCaptureAndATimeline (6 ms)
+ok 62 - PerformanceNotesTests.StartupLoadingIsKeptApartAndExtendedWhileItHitches (2 ms)
+ok 63 - PerformanceNotesTests.EnteringMapsIsSplitIntoFirstAndLaterVisits (2 ms)
+ok 64 - PerformanceNotesTests.EntryWindowTakesInTheActivationFrameAndQuickReentriesCountOnce (0 ms)
+ok 65 - PerformanceNotesTests.MapContentAndCameraRenderCountsDescribeThemselves (2 ms)
+ok 66 - PerformanceNotesTests.HistogramPercentilesAndLobbyBuckets (0 ms)
+ok 67 - PerformanceNotesTests.BoundedEventsAndWorstHitches (6 ms)
+ok 68 - PerformanceNotesTests.GameProbeReadsZonesAndPlayersByName (8 ms)
+ok 69 - PlayerLoopHookTests.InsertsAroundFinishFrameRenderingAndRemovesOnlyItsOwn (2 ms)
+ok 70 - PlayerLoopHookTests.MissingTargetIsReported (0 ms)
+ok 71 - ProfilePresetTests.EverySectionResolvesAndValidatesClean (2 ms)
+ok 72 - ProfilePresetTests.SectionMapping (0 ms)
+ok 73 - ProfilePresetTests.ReShadeProfileNeverTouchesRenderTargets (0 ms)
+ok 74 - ProfilePresetTests.StreamingProfilesKeepTheCapturedWindow (0 ms)
+ok 75 - ProfilePresetTests.MultiModIsConservative (0 ms)
+ok 76 - ProfilePresetTests.NoPresetUsesFullSanitizerReplacementAndMsaaIsOnlyCappedInPerformancePresets (0 ms)
+ok 77 - ProfilePresetTests.ValidationClampsAndFixesInconsistencies (0 ms)
+ok 78 - ProfilePresetTests.ReShadeGuardForcesSafeValues (0 ms)
+ok 79 - ProfilePresetTests.CatalogDescribesEveryField (0 ms)
+ok 80 - ProfilePresetTests.PresetDefaultsFitTheirConfigRanges (0 ms)
+ok 81 - QualityLadderTests.LevelZeroIsBaseline (0 ms)
+ok 82 - QualityLadderTests.CheapestReductionsComeFirst (0 ms)
+ok 83 - QualityLadderTests.MonotonicNonIncreasingCost (0 ms)
+ok 84 - QualityLadderTests.CpuBoundKeepsResolutionAndDisallowedLeversStay (0 ms)
+ok 85 - QualityLadderTests.PositiveLevelsRaiseOnlyRenderScaleUpToMax (0 ms)
+ok 86 - QualityLadderTests.BaselineBelowMinimumIsNeverRaisedByReductions (0 ms)
+ok 87 - ReShadeAdvisorTests.FlagsUsuallyExpensiveEffectsAndPerformanceMode (13 ms)
+ok 88 - ReShadeAdvisorTests.LightPresetIsACopyWithoutHeavyEffects (2 ms)
+ok 89 - ReShadeAdvisorTests.HandlesMissingFilesAndOldPresetFormat (1 ms)
+ok 90 - ReShadeAdvisorTests.HeadsetConfigOverridesPerKeyAndIsPreferred (3 ms)
+ok 91 - ReShadeAdvisorTests.ResolvesThePresetLikeReShade (2 ms)
+ok 92 - ReShadeAdvisorTests.EscapedCommasCommentsAndRepeatedKeys (2 ms)
+ok 93 - ReShadeAdvisorTests.BoolsDisableAndRepeatedKeysLikeReShade (1 ms)
+ok 94 - ReShadeAdvisorTests.HeadsetInstructionsAreValidIniLines (2 ms)
+ok 95 - ReShadeAdvisorTests.FirstVrSessionNoteOnlyWithAHeadset (1 ms)
+ok 96 - ReShadeAdvisorTests.LastSelectedPresetAndSwitchedOffDesktop (2 ms)
+ok 97 - ReShadeAdvisorTests.FollowsReShadeBasePathOverride (3 ms)
+ok 98 - RefreshRateCheckTests.FramesFasterThanTheReportedRateRevealTheRealRefresh (1 ms)
+ok 99 - RefreshRateCheckTests.MatchingOrSlowerFramesKeepTheReportedRate (1 ms)
+ok 100 - RefreshRateCheckTests.SteadySlowFramesSpentWorkingAreNoThrottle (0 ms)
+ok 101 - RenderRateScheduleTests.SpectatorEvenFramesCadenceIsSteadyAndWithinTheLimit (20 ms)
+ok 102 - RenderRateScheduleTests.RendersAtMostTheLimitAndCloseToIt (2 ms)
+ok 103 - RenderRateScheduleTests.SlowerGameRendersEveryFrame (0 ms)
+ok 104 - RenderRateScheduleTests.IrregularFramesAndHitchesNeverBurst (1 ms)
+ok 105 - RenderRateScheduleTests.CamerasTakeTurnsWithJitterAndAfterAHitch (4 ms)
+ok 106 - RenderRateScheduleTests.FrequentLongFramesKeepTheRate (0 ms)
+ok 107 - RenderRateScheduleTests.NoBurstAfterALoadScreen (1 ms)
+ok 108 - RenderRateScheduleTests.TypicalFrameTimeBarelyMovesOnAHitchButFollowsASlowdown (0 ms)
+ok 109 - RenderRateScheduleTests.FrameBudget (0 ms)
+ok 110 - RenderRateScheduleTests.GridAndPhases (0 ms)
+ok 111 - RepeatingHitchTests.FindsAFifteenSecondTimerAmongRandomHitches (6 ms)
+ok 112 - RepeatingHitchTests.RandomHitchesAreNoPattern (82 ms)
+ok 113 - RepeatingHitchTests.ACoroutineThatDriftsAFrameARoundStillMatches (0 ms)
+ok 114 - RepeatingHitchTests.PrefersTheRealPeriodOverAMultiple (0 ms)
+ok 115 - RepeatingHitchTests.NotesShowThePatternAndItNoLongerHoldsUpLoading (1 ms)
+ok 116 - ResolutionProbeTests.DetectsIneffectiveResolutionDrop (1 ms)
+ok 117 - ResolutionProbeTests.AcceptsEffectiveDropAndIgnoresSettleSamples (0 ms)
+ok 118 - ResolutionProbeTests.HalfRateReprojectionIsInconclusive (0 ms)
+ok 119 - SakuraaSupportTests.NotDetectedWithoutSakuraa (1 ms)
+ok 120 - SakuraaSupportTests.DetectsByHarmonyOwnerAndGivesGtfxAdvice (0 ms)
+ok 121 - SakuraaSupportTests.DetectsByPluginGuid (0 ms)
+ok 122 - SessionTrendTests.AHeavierMapIsNotASlowDrop (51 ms)
+ok 123 - SessionTrendTests.SteadySessionHasNoDropAndPerMinuteLines (9 ms)
+ok 124 - SessionTrendTests.SlowDropWhileStreamingNamesWhatChanged (10 ms)
+ok 125 - SessionTrendTests.DropWithNothingVisibleNamesOutsideCauses (9 ms)
+ok 126 - SessionTrendTests.IgnoresWarmUpIdleHeadsetAndSmallChanges (30 ms)
+ok 127 - SessionTrendTests.KeepsABoundedHistory (0 ms)
+ok 128 - SpotifyDetectionTests.SpotifyIsClassifiedAndDescribed (0 ms)
+ok 129 - StatusBoardTests.TracksStatesAndVersion (1 ms)
+ok 130 - StatusBoardTests.OnceLoggerSuppressesRepeats (0 ms)
+ok 131 - SteadyThrottleTests.TenFpsHeldEvenlyIsAThrottleAndUnevenSlowFramesAreNot (0 ms)
+ok 132 - SteadyThrottleTests.NotesTakeTheThrottledHitchesBackAndLeaveItsFramesOut (2 ms)
+ok 133 - StreamlabsParsingTests.ReadsLiveRecordingAndOfflineStates (1 ms)
+ok 134 - StreamlabsParsingTests.ErrorResponsesCountAsNotConnected (0 ms)
+ok 135 - StreamlabsParsingTests.DualOutputDisplaysAreCombined (0 ms)
+ok 136 - StreamlabsParsingTests.ReplayBufferIsReported (0 ms)
+ok 137 - StreamlabsParsingTests.LogsTransitionsOnce (0 ms)
+ok 138 - ThrottleMathTests.IntervalNeverThrottlesBelowRequestedRate (0 ms)
+ok 139 - ThrottleMathTests.EveryInstanceRunsExactlyOncePerCycle (0 ms)
+ok 140 - TrackedSettingTests.CapturesOriginalAppliesAndRestores (2 ms)
+ok 141 - TrackedSettingTests.ExternalChangeIsRespectedAndNotOverwritten (1 ms)
+ok 142 - TrackedSettingTests.ChangesValueOnlyWhenTheValueDiffers (0 ms)
+ok 143 - TrackedSettingTests.ReleaseSkipsWhenChangedAfterLastCheck (0 ms)
+ok 144 - TrackedSettingTests.RearmAdoptsExternalValueAsNewOriginal (0 ms)
+ok 145 - TrackedSettingTests.EngineClampingIsRecorded (0 ms)
+ok 146 - TrackedSettingTests.FailingAccessorMarksFailedWithoutThrowing (0 ms)
+ok 147 - TrackedSettingTests.ReapplyPolicyOverwritesExternalChange (0 ms)
+ok 148 - TrackedSettingTests.LedgerRestoreAllReportsOutcomes (1 ms)
+ok 149 - TrendAndDegradationTests.TrendSlopeMatchesLinearGrowth (0 ms)
+ok 150 - TrendAndDegradationTests.TrendIsFlatForNoise (0 ms)
+ok 151 - TrendAndDegradationTests.DegradationNeedsSustainAndRecovers (0 ms)
+ok 152 - TrendAndDegradationTests.DegradationAlertCooldown (0 ms)
+ok 153 - TrendAndDegradationTests.SmallDipsAreNotAlerts (0 ms)
+ok 154 - AccessorTests.CompiledAccessorsReachPrivateMembers (10 ms)
+ok 155 - AccessorTests.MissingOrIncompatibleMembersReturnNull (0 ms)
+ok 156 - ObsWebSocketTests.ReadsRecordingStateWithPasswordAndEvents (603 ms)
+ok 157 - ObsWebSocketTests.WrongPasswordIsReportedAndNotRetriedQuickly (23 ms)
+ok 158 - ObsWebSocketTests.MissingPasswordAsksUserInsteadOfFailing (23 ms)
+ok 159 - ObsWebSocketTests.NoAuthenticationAndUnreachableServer (589 ms)
+ok 160 - ObsWebSocketTests.PingDoesNotStallPolling (1378 ms)
+ok 161 - ObsWebSocketTests.FragmentedMessageWithInterleavedPingIsAssembled (568 ms)
+ok 162 - ObsWebSocketTests.ReplayBufferCountsAsCapture (557 ms)
+ok 163 - ObsWebSocketTests.KickedStateStaysVisible (370 ms)
+ok 164 - ObsWebSocketTests.RefusesNonLocalHosts (0 ms)
+ok 165 - ObsWebSocketTests.AuthenticationMatchesProtocolDefinition (0 ms)
+ok 166 - PatchApplicationTests.GameTypesResolveByFullAndSimpleName (1 ms)
+ok 167 - PatchApplicationTests.EveryGamePatchAppliesAgainstTheStandIn (61 ms)
+ok 168 - PatchApplicationTests.MissingTargetsDisableOnlyThemselves (5 ms)
+ok 169 - PatchApplicationTests.FailedPatchDoesNotPoisonTheMethodForOtherMods (3 ms)
+ok 170 - PatchApplicationTests.PotassiumInstalledMeansNoDuplicatePatches (1 ms)
+ok 171 - PatchApplicationTests.ADisabledPotassiumIsNoReasonToSkipTheStutterFixes (0 ms)
+ok 172 - PatchApplicationTests.FullSanitizerReplacementRefusesNonUnitySignature (0 ms)
+ok 173 - PatchApplicationTests.HarmonyFootprintReportsOverlaps (3 ms)
+ok 174 - StreamlabsClientTests.PollsLocalApiAndSendsOnlyTheStatusRequest (22 ms)
+ok 175 - StutterPatchTests.InactiveEntityManagersSkipLeaveScans (0 ms)
+ok 176 - StutterPatchTests.RoomLeaveCollectionPolicies (7 ms)
+ok 177 - StutterPatchTests.TimedAssetUnloadsAreSkippedWhileEnabled (0 ms)
+ok 178 - StutterPatchTests.SafeSanitizerLookupsGiveIdenticalResults (5 ms)
+ok 179 - StutterPatchTests.ScoreboardRefreshIsStaggeredOnePerFrame (2 ms)
+ok 180 - StutterPatchTests.ScoreboardWorkIsFlushedWhenFeatureTurnedOff (0 ms)
+ok 181 - StutterPatchTests.ScoreboardCreationWaitsForRoomAndRunsOncePerFrame (2 ms)
+ok 182 - StutterPatchTests.SharedBlocksDeferredUntilZoneActiveAndNoneLost (1 ms)
+ok 183 - StutterPatchTests.SharedBlocksReleasedWhenDisabledLive (0 ms)
+ok 184 - StutterPatchTests.RigPoolStaggersCreationAndFillsOnDemand (3 ms)
+ok 185 - StutterPatchTests.CosmeticCullingAppliesLiveAndRestoresOriginals (0 ms)
+ok 186 - ThrottlePatchTests.VoiceReactorsRunAtRequestedRateAndSmoothedOnesAlways (1 ms)
+  # scheduling simulation: CRIX total 9000 peak/frame 11; Potassium-style total 8880 peak/frame 30
+ok 187 - ThrottlePatchTests.StaggeringLowersPerFramePeakVersusPotassiumTimers (3 ms)
+ok 188 - ThrottlePatchTests.TextureTransitionsThrottleAndToggleLive (0 ms)
+ok 189 - ThrottlePatchTests.SuspendPassesEverythingThrough (0 ms)
+ok 190 - ThrottlePatchTests.ReprojectionFrameRateDisablesThrottling (0 ms)
+1..190
+# passed 190, failed 0, 6579 ms
+
+Your mono runtime and class libraries are out of sync.
+The out of sync library is: /home/user/crixsmp-site/CRIXOptimizer/Tests/.run/UnityEngine.CoreModule.dll
+
+When you update one from git you need to update, compile and install
+the other too.
+Do not report this as a bug unless you're sure you have updated correctly:
+you probably have a broken mono install.
+If you see other errors or faults after this message they are probably related
+and you need to fix your mono install first.
