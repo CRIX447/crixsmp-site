@@ -101,6 +101,8 @@ namespace CRIXOptimizer.Diagnostics
                   .Append(" s (").Append(rep.Matched).Append(" of ").Append(rep.Slots).Append(" times)")
                   .Append(rep.PhaseMeasured > 0 ? ", mostly in " + FramePhaseTimer.Describe(rep.TopPhase) : "")
                   .Append(". Not a CRIX timer; the performance notes say how to find it.\n");
+            sb.Append("Desktop view at full resolution ([Performance] DesktopViewFullResolution): ")
+              .Append(rt.DesktopView == null ? "off" : rt.DesktopView.Raised > 0 ? "on (" + rt.DesktopView.Raised + " renders raised from the lowered VR scale)" : "on (render scale not lowered so far)").Append('\n');
             sb.Append("Frame phase timing: ").Append(rt.FramePhases == null ? "off or unavailable" : rt.FramePhases.FramesCompleted > 0 ? "on" : "installed, no frames measured (another mod may have replaced the player loop)").Append('\n');
             if (rt.NotesPath.Length > 0)
                 sb.Append("Performance notes for this session: ").Append(rt.NotesPath).Append('\n');

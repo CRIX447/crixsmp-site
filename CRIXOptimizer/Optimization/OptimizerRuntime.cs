@@ -86,6 +86,8 @@ namespace CRIXOptimizer.Optimization
         public bool PotassiumActive { get; private set; }
         public const int PotassiumMinPatches = 5;
         private bool potassiumRechecked;
+        /// <summary>Keeps the recorded desktop view at full resolution ([Performance] DesktopViewFullResolution); null while off.</summary>
+        public DesktopViewResolution DesktopView { get; private set; }
         public List<PluginInventory.Entry> Plugins { get; private set; } = new List<PluginInventory.Entry>();
         public HarmonyFootprint.Report Footprint { get; private set; }
         public double OverheadMsPerFrame { get; private set; }
@@ -266,6 +268,12 @@ namespace CRIXOptimizer.Optimization
             Guard("Desktop camera", () => DesktopCamera = new DesktopCameraModule(Types, Ledger, log));
             Guard("Performance notes", StartNotes);
             StartFramePhases();
+            if (cfg.DesktopViewFullResolution.Value && Graphics != null && Graphics.UsesUrpAsset)
+                Guard("Desktop view resolution", () =>
+                {
+                    DesktopView = new DesktopViewResolution();
+                    DesktopView.Install();
+                });
             ExtraCameras = new ExtraCameraLimiter(log);
             ConfigureExtraCameras();
             Spectator = new SpectatorCameraModule(ExtraCameras, now => DesktopCamera?.FindShoulderCamera(now), cam => DesktopCamera?.OwnerLabel(cam) ?? "",
@@ -328,6 +336,8 @@ namespace CRIXOptimizer.Optimization
             try { renderCounter?.Dispose(); } catch (Exception e) { log.Warn("Camera render counter shutdown: " + e.Message); }
             try { framePhaseHooks?.Dispose(); } catch (Exception e) { log.Warn("Frame phase timing shutdown: " + e.Message); }
             try { ModTimer?.Dispose(); } catch (Exception e) { log.Warn("Mod code timing shutdown: " + e.Message); }
+            try { DesktopView?.Dispose(); } catch (Exception e) { log.Warn("Desktop view resolution shutdown: " + e.Message); }
+            DesktopView = null;
             ModTimer = null;
             framePhaseHooks = null;
             Guard("Memory monitor", MemoryStats.Dispose);

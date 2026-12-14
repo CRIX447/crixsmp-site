@@ -203,6 +203,13 @@ are claimed.
     *Repeating hitches* names it.
   - Tested on Mono with real Harmony: a fake mod's postfix is wrapped, its result and run count are unchanged, and the
     wrappers are removed. Not yet run in the game.
+- **Sharp recordings with the eye cap on** (`[Performance] DesktopViewFullResolution`, on by default). URP uses the
+  active asset's one render scale for every camera, so the 8 MP eye cap (render scale 0.51) also drew the window
+  camera OBS records at half resolution, and the user's videos came out pixelated. Around each render of a desktop-view
+  camera, CRIX sets the render scale to 1.0 and puts the lowered value back when that camera is done, and again at the
+  start of the next frame. A desktop-view camera is a Game camera that does not render to the headset and draws to the
+  window or into CRIX's spectator texture. The headset keeps the cap, and mods' own texture cameras are left alone.
+  This relies on URP reading the scale after beginCameraRendering; not yet run in the game.
 - The user asked for 120 FPS and a smooth camera without setting anything up:
   - `[Performance] SpectatorCameraMaxFps` now defaults to **60**, and is switched on once in configs that still hold
     the old 0. The shoulder/spectator camera renders on every 2nd frame at 120 Hz into a window-sized texture of

@@ -94,6 +94,7 @@ namespace CRIXOptimizer.Configuration
         // [Compatibility]
         public readonly ConfigEntry<PotassiumCoexistence> WhenPotassiumInstalled;
         public readonly ConfigEntry<bool> FollowPipelineAssetSwap;
+        public readonly ConfigEntry<bool> DesktopViewFullResolution;
         public readonly ConfigEntry<ExternalChangePolicy> ExternalChanges;
         public readonly ConfigEntry<float> DriftCheckSeconds;
         public readonly ConfigEntry<ReShadeGuardMode> ReShadeGuard;
@@ -259,6 +260,10 @@ namespace CRIXOptimizer.Configuration
             DeferredAssetUnloadMinIntervalMinutes = file.Bind("Memory", "DeferredAssetUnloadMinIntervalMinutes", 10f,
                 new ConfigDescription("Minimum minutes between deferred unloads.", new AcceptableValueRange<float>(1f, 240f)));
 
+            DesktopViewFullResolution = file.Bind("Performance", "DesktopViewFullResolution", true,
+                "Draw the desktop view (the window OBS, Streamlabs or Discord record, e.g. the shoulder/spectator camera) at full resolution " +
+                "while the VR eye resolution is lowered (render scale cap or adaptive quality). URP uses one render scale for every camera, so " +
+                "without this the recording is drawn at the headset's lowered scale and looks pixelated. The headset keeps the lowered resolution.");
             FollowPipelineAssetSwap = file.Bind("Compatibility", "FollowPipelineAssetSwap", true,
                 "When the game or a mod (Sakuraa/GTFX does, after loading) makes another URP render pipeline asset active, CRIX's render scale, eye " +
                 "resolution cap, shadow and light settings stay on the previous asset and stop working; the report says so. On: CRIX restores its " +
