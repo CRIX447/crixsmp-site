@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using CRIXOptimizer.Utilities;
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.XR;
 
 namespace CRIXOptimizer.GPU
 {
@@ -16,7 +17,10 @@ namespace CRIXOptimizer.GPU
     /// (a Game camera that does not render to the headset and draws to the window or into CRIX's spectator texture),
     /// this sets the asset's render scale to 1.0 and puts the lowered value back as soon as that camera is done (and
     /// again at the start of the next frame, should a render have been cut short), so the headset keeps the cap. URP
-    /// reads the scale when it sets a camera up, after beginCameraRendering. Cameras of mods that render into their own
+    /// reads the scale when it sets a camera up, after beginCameraRendering. Setting a camera up also writes that scale to
+    /// every XR display (XRSystem.SetRenderScale -> scaleOfAllRenderTargets, URP 17), and the headset camera's eye
+    /// textures are sized from the display's value BEFORE it sets itself up (XRSystem.NewLayout comes first): so the
+    /// displays get the lowered value back as well, or the next frame's eyes would render at full size. Cameras of mods that render into their own
     /// textures (minimaps, tablets) are left alone. The window camera then draws 4x the pixels it did at 0.5: about 2
     /// megapixels at 1080p, a small part of one eye.
     /// </summary>
@@ -30,6 +34,7 @@ namespace CRIXOptimizer.GPU
         private Action<float> set;
         private float saved = -1f;
         private bool installed;
+        private readonly List<XRDisplaySubsystem> displays = new List<XRDisplaySubsystem>();
 
         public DesktopViewResolution()
         {
@@ -94,6 +99,17 @@ namespace CRIXOptimizer.GPU
             catch
             {
                 // the asset is gone
+            }
+            try
+            {
+                // Undo what URP wrote to the headset displays while setting the desktop camera up.
+                SubsystemManager.GetSubsystems(displays);
+                foreach (XRDisplaySubsystem d in displays)
+                    d.scaleOfAllRenderTargets = saved;
+            }
+            catch
+            {
+                // no XR display
             }
             saved = -1f;
         }
